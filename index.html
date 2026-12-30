@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fanta Nail Art · Prothésiste ongulaire à Grand-Bassam</title>
+  <meta name="description" content="Fanta Nail Art, prothésiste ongulaire à Grand-Bassam. Poses uniques et reproduction de modèles à partir d'une photo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+  :root{
+    --ivoire:#fbf6ee;
+    --ivoire-2:#f6eee4;
+    --rose-poudre:#f2dcd8;
+    --vieux-rose:#a8626b;
+    --vieux-rose-clair:#c9949a;
+    --prune:#3f1d2b;
+    --texte:#4d3b40;
+    --texte-doux:#7d6b70;
+    --serif:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --sans:"Montserrat", "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivoire);color:var(--texte);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit}
+  section{scroll-margin-top:84px}
+
+  /* Navigation */
+  .nav{position:sticky;top:0;z-index:10;background:rgba(251,246,238,.96);border-bottom:1px solid #eadbd2}
+  .nav-inner{max-width:1120px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--prune)}
+  .brand-logo{width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--rose-poudre);flex:none}
+  .brand-logo img{transform:scale(2.5);transform-origin:50% 42%}
+  .brand-name{font-family:var(--serif);font-style:italic;font-size:24px;font-weight:500;letter-spacing:.01em}
+  .nav-links{display:flex;gap:30px;list-style:none;align-items:center}
+  .nav-links a{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--texte);transition:color .2s}
+  .nav-links a:hover{color:var(--vieux-rose)}
+  .nav-links a.nav-cta{color:var(--vieux-rose)}
+
+  /* Hero */
+  .hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:center;overflow:hidden;background:var(--rose-poudre)}
+  .hero-photo{position:absolute;inset:0}
+  .hero-photo img{object-position:50% 38%}
+  .hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,246,238,.94) 0%,rgba(251,246,238,.78) 38%,rgba(251,246,238,.10) 75%)}
+  .hero-content{position:relative;max-width:1120px;width:100%;margin:0 auto;padding:96px 28px}
+  .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--vieux-rose);font-weight:500;margin-bottom:22px}
+  .hero h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(52px,7.4vw,96px);line-height:1;color:var(--prune);max-width:9.5em;letter-spacing:-.01em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:40px;padding:17px 36px;border-radius:999px;background:var(--vieux-rose);color:#fff;text-decoration:none;font-size:14px;letter-spacing:.08em;font-weight:500;transition:background .2s,transform .2s}
+  .btn:hover{background:#934e57}
+  .btn:focus-visible,.nav-links a:focus-visible,.bandeau a:focus-visible{outline:2px solid var(--vieux-rose);outline-offset:4px}
+
+  /* Intro */
+  .intro{max-width:1120px;margin:0 auto;padding:150px 28px 130px;display:grid;grid-template-columns:1fr 1.05fr;gap:88px;align-items:center}
+  .intro-photo{position:relative}
+  .intro-photo .frame{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;overflow:hidden;background:var(--rose-poudre)}
+  .intro-photo .frame img{object-position:50% 30%}
+  .intro-photo::after{content:"";position:absolute;inset:-18px auto auto -18px;width:72%;height:72%;border:1px solid var(--vieux-rose-clair);border-radius:200px 200px 24px 24px;z-index:-1}
+  .intro-text .lead{font-family:var(--serif);font-style:italic;font-size:clamp(32px,3.6vw,44px);line-height:1.22;color:var(--prune);margin-bottom:34px}
+  .intro-text p.body{font-size:17px;color:var(--texte);max-width:30em}
+  .intro-text .signature{margin-top:38px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--vieux-rose)}
+
+  /* Services */
+  .services{background:var(--ivoire-2);padding:130px 28px}
+  .services-inner{max-width:1120px;margin:0 auto}
+  .section-head{text-align:center;margin-bottom:84px}
+  .section-head .eyebrow{margin-bottom:18px}
+  .section-head h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1.05;color:var(--prune)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+  .col{text-align:center;padding:0 12px}
+  .col-num{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--vieux-rose-clair);line-height:1;margin-bottom:26px}
+  .col h3{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.15;color:var(--prune);margin-bottom:20px}
+  .col p{max-width:24em;margin:0 auto;color:var(--texte)}
+
+  /* Gallery */
+  .gallery{max-width:1120px;margin:0 auto;padding:130px 28px 120px}
+  .gallery .section-head{margin-bottom:64px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .tile{border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:var(--rose-poudre);margin:0}
+  .tile img{transition:transform .6s ease}
+  .tile:hover img{transform:scale(1.03)}
+  .video-cover a{display:block;width:100%;height:100%}
+  .videos-slot{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:32px}
+  .videos-slot p{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.25;color:var(--prune)}
+  .videos-slot .btn{margin-top:0}
+  .tile video{display:block;width:100%;height:100%;object-fit:cover}
+  .tile:nth-child(2),.tile:nth-child(5){transform:translateY(0)}
+  .gallery-note{text-align:center;margin-top:56px;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--texte-doux)}
+
+  /* Réservation : bandeau fin */
+  .bandeau{background:var(--prune);color:var(--ivoire)}
+  .bandeau-inner{max-width:1120px;margin:0 auto;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:28px 40px;flex-wrap:wrap}
+  .bandeau-title{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1.1;font-weight:500;color:var(--ivoire);white-space:nowrap}
+  .bandeau-info{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5;color:#e9d9d6;flex:1 1 320px;min-width:0}
+  .bandeau-info a{text-decoration:none;border-bottom:1px solid rgba(251,246,238,.35);color:var(--ivoire);width:fit-content}
+  .bandeau-info a:hover{border-bottom-color:var(--ivoire)}
+  .bandeau-info .hint{color:#cdb8b8;font-size:13px}
+  .bandeau-cta{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .btn-ivoire{display:inline-flex;align-items:center;padding:13px 26px;border-radius:999px;background:var(--ivoire);color:var(--prune);text-decoration:none;font-size:13px;letter-spacing:.08em;font-weight:600;transition:background .2s}
+  .btn-ivoire:hover{background:#fff}
+  .bandeau-cta .num{font-family:var(--serif);font-size:22px;color:var(--ivoire);text-decoration:none;letter-spacing:.04em}
+  .bandeau-cta .num:hover{text-decoration:underline}
+
+  footer{text-align:center;padding:30px 28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--texte-doux);background:var(--ivoire)}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .intro{grid-template-columns:1fr;gap:56px;padding:110px 28px 100px}
+    .intro-photo{max-width:440px;margin:0 auto;width:100%}
+    .cols{grid-template-columns:1fr;gap:64px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+    .bandeau-title{white-space:normal}
+    .bandeau-cta{align-items:flex-start}
+  }
+  @media (max-width:640px){
+    .nav-inner{padding:14px 20px;flex-wrap:wrap;justify-content:center;gap:12px}
+    .nav-links{gap:18px}
+    .nav-links a{font-size:11.5px;letter-spacing:.1em}
+    .brand-name{font-size:21px}
+    .hero{min-height:auto}
+    .hero-veil{background:linear-gradient(180deg,rgba(251,246,238,.55) 0%,rgba(251,246,238,.92) 60%)}
+    .hero-content{padding:110px 22px 92px}
+    .hero h1{font-size:56px}
+    .btn{width:100%;max-width:340px}
+    .services,.gallery{padding-left:22px;padding-right:22px}
+    .bandeau-inner{padding:30px 22px}
+    .bandeau-cta{width:100%;align-items:stretch}
+    .btn-ivoire{justify-content:center}
+    .bandeau-cta .num{text-align:center}
+  }
+  /* Entrée du haut de page */
+  .hero-content > *{opacity:0;transform:translateY(22px);animation:heroIn .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-content > .eyebrow{animation-delay:.15s}
+  .hero-content > h1{animation-delay:.35s}
+  .hero-content > .btn{animation-delay:.6s}
+  @keyframes heroIn{to{opacity:1;transform:none}}
+  /* Galerie interactive */
+  .photo{position:relative;cursor:zoom-in;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .photo img{-webkit-touch-callout:none;pointer-events:none}
+  .photo:focus-visible{outline:2px solid var(--vieux-rose);outline-offset:4px}
+  .photo .dl{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(251,246,238,.94);color:var(--prune);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(63,29,43,.2);transition:background .2s,color .2s}
+  .photo .dl:hover{background:var(--vieux-rose);color:#fff}
+  .photo .dl svg{width:20px;height:20px}
+  .preview{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;width:min(80vw,440px);background:var(--ivoire);border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(40,20,28,.35);cursor:zoom-in;animation:pvIn .18s ease-out}
+  .preview[hidden]{display:none}
+  @keyframes pvIn{from{opacity:0}to{opacity:1}}
+  .preview img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;pointer-events:auto}
+  .pv-close{position:absolute;top:10px;right:10px;width:38px;height:38px;border:none;border-radius:50%;background:rgba(63,29,43,.74);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .pv-close svg{width:18px;height:18px}
+  .pv-hint{position:absolute;left:0;right:0;bottom:0;padding:10px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--prune);background:rgba(251,246,238,.92)}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(30,16,22,.92);display:flex;align-items:center;justify-content:center;padding:72px 24px 96px}
+  .lightbox[hidden]{display:none}
+  .lightbox img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);pointer-events:auto}
+  .lb-close{position:absolute;top:18px;right:18px;width:46px;height:46px;border:none;border-radius:50%;background:rgba(251,246,238,.14);color:var(--ivoire);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .lb-close:hover{background:rgba(251,246,238,.28)}
+  .lb-close:focus-visible{outline:2px solid var(--ivoire);outline-offset:3px}
+  .lb-close svg{width:22px;height:22px}
+  .lb-dl{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;background:var(--ivoire);color:var(--prune);text-decoration:none;font-size:13px;letter-spacing:.08em;font-weight:600;white-space:nowrap}
+  .lb-dl:hover{background:#fff}
+  .lb-dl svg{width:18px;height:18px}
+  body.lb-open{overflow:hidden}
+  /* Repère du menu */
+  .nav-links a{position:relative;padding:4px 0}
+  .nav-links a.is-active{color:var(--prune);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px}
+  @media (prefers-reduced-motion:reduce){.hero-content > *{animation:none;opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  /* Remonter en haut */
+  .to-top{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;border:none;background:#ffffff;color:#000000;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s}
+  .to-top.is-visible{opacity:1;visibility:visible;transform:none}
+  .to-top:focus-visible{outline:2px solid var(--vieux-rose);outline-offset:4px}
+  .to-top svg{width:24px;height:24px}
+</style>
+ </head>
+ <body>
+  <header class="nav" role="banner">
+   <div class="nav-inner">
+    <a class="brand" href="#accueil" aria-label="Fanta Nail Art, accueil"> <span class="brand-logo"><img src="photos/photo1.PNG" alt="Logo Fanta Nail Art"></span> <span class="brand-name">Fanta Nail Art</span> </a>
+    <nav aria-label="Navigation principale">
+     <ul class="nav-links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#galerie">Photos</a></li>
+      <li><a href="#videos">Vidéos</a></li>
+      <li><a class="nav-cta" href="#reserver">Réserver</a></li>
+     </ul>
+    </nav>
+   </div>
+  </header>
+  <main>
+   <section id="accueil" class="hero" aria-labelledby="titre-accueil">
+    <div class="hero-photo">
+     <img src="photos/photo2.jpeg" alt="Mains aux ongles longs, décorés de fleurs rouges en relief">
+    </div>
+    <div class="hero-veil"></div>
+    <div class="hero-content">
+     <p class="eyebrow">Grand-Bassam · Prothésiste ongulaire</p>
+     <h1 id="titre-accueil">Des ongles, tout en douceur</h1>
+     <a class="btn" href="#reserver">Prendre rendez-vous</a>
+    </div>
+   </section>
+   <section class="intro" aria-label="Présentation">
+    <div class="intro-photo">
+     <div class="frame">
+      <img src="photos/photo3.jpeg" alt="Fanta devant un miroir">
+     </div>
+    </div>
+    <div class="intro-text">
+     <p class="lead">Sublimez vos mains, affirmez votre style et révélez votre beauté à travers des poses d'ongles uniques.</p>
+     <p class="body">Bienvenue dans l'univers de Fanta, votre prothésiste ongulaire passionnée par la beauté et la créativité.</p>
+     <p class="signature">Fanta</p>
+    </div>
+   </section>
+   <section id="services" class="services" aria-labelledby="titre-services">
+    <div class="services-inner">
+     <div class="section-head">
+      <p class="eyebrow">Ce que je propose</p>
+      <h2 id="titre-services">Nos services</h2>
+     </div>
+     <div class="cols">
+      <article class="col">
+       <p class="col-num"><i><span style="font-weight:300">1.</span></i></p>
+       <h3>Toutes sortes de poses</h3>
+       <p>French, couleurs unies, nude, motifs floraux ou ornements en relief : chaque pose est pensée pour votre style et la forme de vos mains.</p>
+      </article>
+      <article class="col">
+       <p class="col-num"><i><span style="font-weight:300">2.</span></i></p>
+       <h3>Reproduction d'un modèle à partir d'une photo</h3>
+       <p>Vous avez repéré un design sur une photo ? Je le reproduis fidèlement sur vos ongles, avec la même finesse et les mêmes détails.</p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="galerie" class="gallery" aria-labelledby="titre-galerie">
+    <div class="section-head">
+     <p class="eyebrow">Quelques réalisations</p>
+     <h2 id="titre-galerie">Photos</h2>
+    </div>
+    <div class="grid">
+     <figure class="tile">
+      <img src="photos/photo2.jpeg" alt="Réalisation Fanta Nail Art 1">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo4.jpeg" alt="Réalisation Fanta Nail Art 2">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo5.jpeg" alt="Réalisation Fanta Nail Art 3">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo6.jpeg" alt="Réalisation Fanta Nail Art 4">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo7.jpeg" alt="Réalisation Fanta Nail Art 5">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo8.jpeg" alt="Réalisation Fanta Nail Art 6">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo9.jpeg" alt="Réalisation Fanta Nail Art 7">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo10.jpeg" alt="Réalisation Fanta Nail Art 8">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo11.jpeg" alt="Réalisation Fanta Nail Art 9">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo12.jpeg" alt="Réalisation Fanta Nail Art 10">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo13.jpeg" alt="Réalisation Fanta Nail Art 11">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo14.jpeg" alt="Réalisation Fanta Nail Art 12">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo15.jpeg" alt="Réalisation Fanta Nail Art 13">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo16.jpeg" alt="Réalisation Fanta Nail Art 14">
+     </figure>
+     <figure class="tile">
+      <img src="photos/photo17.jpeg" alt="Réalisation Fanta Nail Art 15">
+     </figure>
+    </div>
+    <p class="gallery-note">Chaque pose est unique, comme vous.</p>
+   </section>
+   <section id="videos" class="gallery" aria-labelledby="titre-videos">
+    <div class="section-head">
+     <p class="eyebrow">En mouvement</p>
+     <h2 id="titre-videos">Vidéos</h2>
+    </div>
+    <div class="grid">
+     <figure class="tile">
+      <video src="vidéos/video1.mp4" poster="_assets/MAHfB7x3jn8/1?w=800" autoplay muted loop controls playsinline preload="metadata" aria-label="Réalisation vidéo 1"></video>
+     </figure>
+     <figure class="tile">
+      <video src="vidéos/video2.mp4" poster="_assets/MAHfByCnHbE/1?w=800" autoplay muted loop controls playsinline preload="metadata" aria-label="Réalisation vidéo 2"></video>
+     </figure>
+     <figure class="tile">
+      <video src="vidéos/video3.mp4" poster="_assets/MAHfB59xb20/1?w=800" autoplay muted loop controls playsinline preload="metadata" aria-label="Réalisation vidéo 3"></video>
+     </figure>
+     <figure class="tile">
+      <video src="vidéos/video4.mp4" poster="_assets/MAHfB6xvq74/1?w=800" autoplay muted loop controls playsinline preload="metadata" aria-label="Réalisation vidéo 4"></video>
+     </figure>
+     <figure class="tile">
+      <video src="vidéos/video5.mp4" poster="_assets/MAHfBykAFfI/1?w=800" autoplay muted loop controls playsinline preload="metadata" aria-label="Réalisation vidéo 5"></video>
+     </figure>
+    </div>
+   </section>
+  </main>
+  <section id="reserver" class="bandeau" aria-labelledby="titre-reserver">
+   <div class="bandeau-inner">
+    <h2 class="bandeau-title" id="titre-reserver">Votre moment vous attend</h2>
+    <div class="bandeau-info">
+     <a href="https://www.google.com/maps/place/Fanta+Nail+Art/@5.208904,-3.7387348,17z/data=!3m1!4b1!4m6!3m5!1s0xfc2030029e6563b:0xf2d2ad2c39d4d919!8m2!3d5.2088987!4d-3.7361599!16s%2Fg%2F11p7w46p7_" target="_blank" rel="noopener">Quartier Baobab, non loin de l'Hôpital Général de Bassam, Grand-Bassam</a> <span class="hint">Sur Google et Yango, tapez « Fanta Nail Art »</span>
+    </div>
+    <div class="bandeau-cta">
+     <a class="btn-ivoire" href="https://wa.me/+2250704244838" target="_blank" rel="noopener">Écrire sur WhatsApp</a> <a class="num" href="tel:+2250704244838">07 04 244 838</a>
+    </div>
+   </div>
+  </section>
+  <footer>© Fanta Nail Art · Grand-Bassam</footer>
+  <div class="preview" id="preview" hidden>
+   <img src="" alt=""> <button class="pv-close" type="button" aria-label="Fermer l'aperçu"> 
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+     <path d="M6 6l12 12M18 6L6 18" />
+    </svg> 
+   </button> <span class="pv-hint">Cliquer pour agrandir</span>
+  </div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo agrandie">
+   <button class="lb-close" type="button" aria-label="Fermer"> 
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+     <path d="M6 6l12 12M18 6L6 18" />
+    </svg> 
+   </button> <img src="" alt=""> <a class="lb-dl" href="#" download> 
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+     <path d="M12 4v11" /><path d="M7 10l5 5 5-5" /><path d="M5 20h14" />
+    </svg> Télécharger la photo 
+   </a>
+  </div>
+  <script>
+  (function(){
+    var lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img'), lbDl=lb.querySelector('.lb-dl'), lbClose=lb.querySelector('.lb-close');
+    var pv=document.getElementById('preview'), pvImg=pv.querySelector('img'), pvClose=pv.querySelector('.pv-close');
+    var cur=null, closeT=null, pressT=null, pressed=false, last=null;
+    var canHover=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    function showPreview(fig){
+      if(!lb.hidden) return;
+      clearTimeout(closeT);
+      cur=fig; var im=fig.querySelector('img');
+      pvImg.src=im.getAttribute('src'); pvImg.alt=im.alt; pv.hidden=false;
+    }
+    function hidePreview(){ clearTimeout(closeT); pv.hidden=true; pvImg.removeAttribute('src'); cur=null; }
+    function scheduleHide(){ clearTimeout(closeT); closeT=setTimeout(hidePreview,220); }
+    function openLb(fig){
+      hidePreview();
+      var src=fig.getAttribute('data-full');
+      lbImg.src=src; lbImg.alt=fig.querySelector('img').alt; lbDl.href=src;
+      lb.hidden=false; document.body.classList.add('lb-open');
+      last=fig; lbClose.focus();
+    }
+    function closeLb(){
+      lb.hidden=true; lbImg.removeAttribute('src');
+      document.body.classList.remove('lb-open');
+      if(last) last.focus();
+    }
+    document.querySelectorAll('.photo').forEach(function(fig){
+      
+      
+      if(canHover){
+        fig.addEventListener('mouseenter',function(){ showPreview(fig); });
+        fig.addEventListener('mouseleave',scheduleHide);
+      }
+      fig.addEventListener('touchstart',function(){
+        pressed=false; clearTimeout(pressT);
+        pressT=setTimeout(function(){ pressed=true; showPreview(fig); },450);
+      },{passive:true});
+      ['touchmove','touchcancel'].forEach(function(t){
+        fig.addEventListener(t,function(){ clearTimeout(pressT); },{passive:true});
+      });
+      fig.addEventListener('touchend',function(e){
+        clearTimeout(pressT);
+        if(pressed){ e.preventDefault(); }
+      },{passive:false});
+      fig.addEventListener('contextmenu',function(e){ if(pressed) e.preventDefault(); });
+    });
+    pv.addEventListener('click',function(e){
+      if(pvClose.contains(e.target)){ hidePreview(); return; }
+      hidePreview();
+    });
+    pv.addEventListener('mouseenter',function(){ clearTimeout(closeT); });
+    if(canHover) pv.addEventListener('mouseleave',scheduleHide);
+    lbClose.addEventListener('click',closeLb);
+    lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+    document.addEventListener('pointerdown',function(e){
+      if(!pv.hidden && !pv.contains(e.target) && !e.target.closest('.photo')) hidePreview();
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape') return;
+      if(!lb.hidden) closeLb(); else if(!pv.hidden) hidePreview();
+    });
+  })();
+  </script>
+  <script>
+  (function(){
+    var links=[].slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+    function setActive(a){
+      links.forEach(function(l){
+        var on=l===a; l.classList.toggle('is-active',on);
+        if(on) l.setAttribute('aria-current','true'); else l.removeAttribute('aria-current');
+      });
+    }
+    links.forEach(function(a){
+      a.addEventListener('click',function(){ setActive(a); });
+    });
+    setActive(links[0]);
+  })();
+  </script>
+  <button class="to-top" id="toTop" type="button" aria-label="Remonter en haut de la page"> 
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V6" /><path d="M6 11l6-6 6 6" />
+   </svg> 
+  </button>
+  <script>
+  (function(){
+    var b=document.getElementById('toTop');
+    var foot=document.querySelector('footer');
+    b.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+    if('IntersectionObserver' in window && foot){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ b.classList.toggle('is-visible',en.isIntersecting); });
+      },{threshold:0}).observe(foot);
+    } else {
+      window.addEventListener('scroll',function(){
+        b.classList.toggle('is-visible',(window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-80);
+      },{passive:true});
+    }
+  })();
+  </script>
+ </body>
+</html>
