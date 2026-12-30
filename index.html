@@ -467,5 +467,23 @@
   suivre();
 })();
 </script>
+  <script>
+(function () {
+  history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo({ top: 0, behavior: 'instant' }));
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    const cible = id && document.getElementById(id);
+    if (cible) cible.scrollIntoView({ behavior: 'smooth' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
  </body>
 </html>
