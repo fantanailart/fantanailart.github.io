@@ -467,5 +467,45 @@
   suivre();
 })();
 </script>
+  <script>
+(function () {
+  const h = document.querySelector('header') || document.querySelector('nav');
+  if (!h) return;
+  const logo = h.querySelector('img, svg');
+  const noms = [...h.querySelectorAll('*')].filter(e =>
+    /fanta\s*nail\s*art/i.test(e.textContent) &&
+    e.textContent.trim().length < 30 && !e.querySelector('img, svg'));
+
+  if (getComputedStyle(h).position !== 'fixed') {
+    h.style.position = 'sticky';
+    h.style.top = '0';
+  }
+  h.style.zIndex = '1000';
+  if (logo) {
+    logo.style.transition = 'transform .4s';
+    logo.style.transformOrigin = 'left center';
+  }
+  noms.forEach(n => n.style.transition = 'all .4s');
+
+  let reduit = false;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (!reduit && y > 80) reduit = true;
+    else if (reduit && y < 10) reduit = false;
+    else return;
+
+    if (logo) {
+      let gauche = 0;
+      for (let e = logo; e; e = e.offsetParent) gauche += e.offsetLeft || 0;
+      logo.style.transform = reduit ? `translateX(${12 - gauche}px) scale(.7)` : '';
+    }
+    noms.forEach(n => {
+      n.style.opacity = reduit ? '0' : '';
+      n.style.maxHeight = reduit ? '0' : '';
+      n.style.overflow = reduit ? 'hidden' : '';
+    });
+  });
+})();
+</script>
  </body>
 </html>
