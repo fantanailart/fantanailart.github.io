@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fanta Nail Art · Prothésiste ongulaire à Grand-Bassam</title>
-  <link rel="icon" href="icone1.jpg">
+  <link rel="icon" type="image/png" href="icon1.jeg">
   <meta name="description" content="Fanta Nail Art, prothésiste ongulaire à Grand-Bassam. Poses uniques et reproduction de modèles à partir d'une photo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -440,5 +440,33 @@
     }
   })();
   </script>
+  <style>
+  a.menu-actif { text-decoration: underline 2px !important; text-underline-offset: 8px; }
+</style>
+<script>
+(function(){
+  var liens = Array.from(document.querySelectorAll('a[href="#accueil"], a[href="#services"], a[href="#galerie"], a[href="#videos"], a[href="#reserver"]'));
+  var vus = {};
+  liens = liens.filter(function(a){
+    return a.closest('li, nav') && !a.querySelector('img');
+  }).filter(function(a){
+    var h = a.getAttribute('href');
+    if (vus[h]) return false;
+    return vus[h] = true;
+  });
+  if (!liens.length) return;
+  function suivre(){
+    var actuel = liens[0];
+    liens.forEach(function(a){
+      var s = document.getElementById(a.getAttribute('href').slice(1));
+      if (s && s.getBoundingClientRect().top <= 150) actuel = a;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) actuel = liens[liens.length - 1];
+    liens.forEach(function(a){ a.classList.toggle('menu-actif', a === actuel); });
+  }
+  window.addEventListener('scroll', suivre, {passive:true});
+  suivre();
+})();
+</script>
  </body>
 </html>
