@@ -1,11 +1,19 @@
 <!doctype html>
 <html lang="fr">
  <head>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Fanta Nail Art",
+  "url": "https://fantanailart.github.io/"
+}
+</script>
   <meta charset="utf-8">
   <meta name="google-site-verification" content="zuBtiLy8XuGoTv_pWGGDf1YhheBPaWzF7sVZcWJDjZA" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fanta Nail Art · Prothésiste ongulaire à Grand-Bassam</title>
-  <link rel="icon" type="image/png" href="icon1.jeg">
+  <link rel="icon" type="image/png" href="/photo1.PNG">
   <meta name="description" content="Fanta Nail Art, prothésiste ongulaire à Grand-Bassam. Poses uniques et reproduction de modèles à partir d'une photo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -512,6 +520,55 @@
     if (cible) cible.scrollIntoView({ behavior: 'smooth' });
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+})();
+</script>
+  <style>
+::view-transition-old(root){animation:ancienne .9s cubic-bezier(.76,0,.24,1) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:nouvelle .9s cubic-bezier(.76,0,.24,1) both;mix-blend-mode:normal}
+@keyframes ancienne{to{transform:translateY(-25%);filter:brightness(.4)}}
+@keyframes nouvelle{
+  from{clip-path:polygon(0 100%,100% 108%,100% 110%,0 110%)}
+  to{clip-path:polygon(0 -8%,100% 0,100% 110%,0 110%)}
+}
+</style>
+
+<script>
+(function(){
+  var enCours = false;
+  var noms = ['accueil','services','photos','vidéos','réserver'];
+  document.addEventListener('click', function(e){
+    var onglet = e.target.closest('a, button');
+    if (enCours || !onglet || !document.startViewTransition) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (noms.indexOf(onglet.textContent.trim().toLowerCase()) === -1) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var page = document.documentElement;
+    var t = document.startViewTransition(function(){
+      page.style.scrollBehavior = 'auto';
+      enCours = true;
+      onglet.click();
+      enCours = false;
+      var lien = onglet.getAttribute('href') || '';
+      if (lien.charAt(0) === '#') {
+        var cible = document.getElementById(lien.slice(1));
+        if (cible) cible.scrollIntoView({behavior:'instant'});
+        else window.scrollTo({top:0, behavior:'instant'});
+      }
+    });
+    t.ready.then(function(){
+      var i = 0;
+      document.querySelectorAll('h1, h2').forEach(function(titre){
+        var r = titre.getBoundingClientRect();
+        if (!r.height || r.bottom < 0 || r.top > innerHeight) return;
+        titre.animate([
+          {transform:'translateY(100%)', clipPath:'inset(0 0 100% 0)'},
+          {transform:'translateY(0)', clipPath:'inset(-20% -5%)'}
+        ], {duration:700, delay:450 + 150 * i++, easing:'ease-out', fill:'backwards'});
+      });
+    });
+    t.finished.then(function(){ page.style.scrollBehavior = ''; });
+  }, true);
 })();
 </script>
  </body>
