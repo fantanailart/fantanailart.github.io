@@ -858,34 +858,5 @@ header.nav.fin .nav-inner{opacity:0;visibility:hidden;transform:translateY(-24px
   addEventListener('scroll',function(){if(cx||cy)lacher()},{passive:true});
 })();
 </script>
-  <!-- Fade up au défilement -->
-<style>.fu-cache{opacity:0;translate:0 28px}</style>
-<script>
-(function(){
-  if(!('IntersectionObserver' in window) || !document.body.animate) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var liste=[];
-  document.querySelectorAll('h1,h2,h3,p,blockquote,img,video,iframe').forEach(function(el){
-    if(el.closest('header,nav') || liste.some(function(x){return x.contains(el)})) return;
-    liste.push(el); el.classList.add('fu-cache');
-  });
-  // montre le bloc quand il entre dans l’écran
-  var montrer=new IntersectionObserver(function(entrees){
-    var n=0;
-    entrees.forEach(function(e){
-      var el=e.target;
-      if(!e.isIntersecting || !el.classList.contains('fu-cache')) return;
-      el.animate([{opacity:0,translate:'0 28px'}],
-        {duration:600,delay:Math.min(n++,3)*90,easing:'ease-out',fill:'backwards'});
-      el.classList.remove('fu-cache');
-    });
-  });
-  // le remet à zéro une fois bien sorti, pour rejouer l’effet
-  var cacher=new IntersectionObserver(function(entrees){
-    entrees.forEach(function(e){if(!e.isIntersecting) e.target.classList.add('fu-cache')});
-  },{rootMargin:'80px 0px'});
-  liste.forEach(function(el){montrer.observe(el); cacher.observe(el)});
-})();
-</script>
  </body>
 </html>
