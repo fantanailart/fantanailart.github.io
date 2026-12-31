@@ -14,6 +14,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fanta Nail Art · Prothésiste ongulaire à Grand-Bassam</title>
   <link rel="icon" type="image/png" href="/icon2.png">
+<link rel="apple-touch-icon" href="/icon2.png">
+<script>
+(function(){
+  var img=new Image();
+  img.onload=function(){
+    var t=256, r=t*0.18; // r = arrondi des coins
+    var c=document.createElement('canvas');
+    c.width=c.height=t;
+    var x=c.getContext('2d');
+    x.beginPath();
+    x.moveTo(r,0);
+    x.arcTo(t,0,t,t,r);
+    x.arcTo(t,t,0,t,r);
+    x.arcTo(0,t,0,0,r);
+    x.arcTo(0,0,t,0,r);
+    x.closePath();
+    x.clip();
+    var m=Math.min(img.width,img.height);
+    x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,t,t);
+    document.querySelector('link[rel="icon"]').href=c.toDataURL('image/png');
+  };
+  img.src='/icon3.jpeg';
+})();
+</script>
   <meta name="description" content="Fanta Nail Art, prothésiste ongulaire à Grand-Bassam. Poses uniques et reproduction de modèles à partir d'une photo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,7 +210,7 @@
  <body>
   <header class="nav" role="banner">
    <div class="nav-inner">
-    <a class="brand" href="#accueil" aria-label="Fanta Nail Art, accueil"> <span class="brand-logo"><img src="photo1.PNG" alt="Logo Fanta Nail Art"></span> <span class="brand-name">Fanta Nail Art</span> </a>
+    <a class="brand" href="#accueil" aria-label="Fanta Nail Art, accueil"> <span class="brand-logo"><img src="icon3.jpeg" alt="Logo Fanta Nail Art"></span> <span class="brand-name">Fanta Nail Art</span> </a>
     <nav aria-label="Navigation principale">
      <ul class="nav-links">
       <li><a href="#accueil">Accueil</a></li>
@@ -219,7 +243,7 @@
     <div class="intro-text">
      <p class="lead">Sublimez vos mains, affirmez votre style et révélez votre beauté à travers des poses d'ongles uniques.</p>
      <p class="body">Bienvenue dans l'univers de Fanta, votre prothésiste ongulaire passionnée par la beauté et la créativité.</p>
-     <p class="signature">Fanta</p>
+     <p class="signature">Fanta.D</p>
     </div>
    </section>
    <section id="services" class="services" aria-labelledby="titre-services">
