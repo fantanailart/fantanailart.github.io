@@ -571,43 +571,69 @@
   }, true);
 })();
 </script>
-  <script>
+ <script>
 (function(){
-  var actif = null;
-  function trouver(x, y){
-    return Array.prototype.find.call(document.querySelectorAll('img, [style*="photo3."]'), function(el){
-      var src = el.getAttribute('src') || el.getAttribute('style') || '';
-      if (!/photo3\.jpeg/i.test(src)) return false;
-      var r = el.getBoundingClientRect();
-      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-    });
+  var img = document.querySelector('img[src*="photo3."]');
+  var bloc = img && img.closest('.intro-photo');
+  var cadre = img && img.closest('.frame');
+  if (!bloc || !cadre) return;
+  var zone = null, actif = false, doigt = false, base = null, ecoute = false;
+  bloc.style.touchAction = 'pan-y';
+
+  function limiter(v){ return Math.max(-0.5, Math.min(0.5, v)); }
+  function incliner(x, y){
+    actif = true;
+    bloc.style.transition = 'transform .12s ease-out';
+    cadre.style.transition = 'box-shadow .12s';
+    bloc.style.transform = 'perspective(700px) translate(' + (x * 30) + 'px,' + (y * 30) + 'px) rotateX(' + (-y * 44) + 'deg) rotateY(' + (x * 44) + 'deg) scale(1.07)';
+    cadre.style.boxShadow = (-x * 55) + 'px ' + (24 - y * 40) + 'px 45px rgba(59,31,43,.35)';
   }
-  function mettre(el, nom, valeur){ el.style.setProperty(nom, valeur, 'important'); }
   function redresser(){
-    if (!actif) return;
-    mettre(actif, 'transition', 'transform .6s ease, box-shadow .6s');
-    actif.style.removeProperty('transform');
-    actif.style.removeProperty('box-shadow');
-    actif = null;
+    actif = false;
+    bloc.style.transition = 'transform .6s ease';
+    cadre.style.transition = 'box-shadow .6s';
+    bloc.style.transform = '';
+    cadre.style.boxShadow = '';
   }
-  function incliner(cx, cy){
-    var el = trouver(cx, cy);
-    if (el !== actif) redresser();
-    if (!el) return;
-    actif = el;
-    var r = el.getBoundingClientRect();
-    var x = Math.max(-0.5, Math.min(0.5, (cx - r.left) / r.width - 0.5));
-    var y = Math.max(-0.5, Math.min(0.5, (cy - r.top) / r.height - 0.5));
-    mettre(el, 'transition', 'transform .15s ease-out, box-shadow .15s');
-    mettre(el, 'transform', 'perspective(700px) rotateX(' + (-y * 24) + 'deg) rotateY(' + (x * 24) + 'deg) scale(1.03)');
-    mettre(el, 'box-shadow', (-x * 30) + 'px ' + (20 - y * 20) + 'px 35px rgba(59,31,43,.25)');
+  function suivre(cx, cy){
+    if (!zone || !actif) zone = bloc.getBoundingClientRect();
+    var x = (cx - zone.left) / zone.width - 0.5;
+    var y = (cy - zone.top) / zone.height - 0.5;
+    if (Math.abs(x) <= 0.5 && Math.abs(y) <= 0.5) incliner(x, y);
+    else if (actif) redresser();
   }
-  document.addEventListener('mousemove', function(e){ incliner(e.clientX, e.clientY); });
-  ['touchstart','touchmove'].forEach(function(n){
-    document.addEventListener(n, function(e){ incliner(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
-  });
-  ['touchend','touchcancel'].forEach(function(n){ document.addEventListener(n, redresser); });
+
+  // Souris
+  document.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse') suivre(e.clientX, e.clientY); });
   document.documentElement.addEventListener('mouseleave', redresser);
+  window.addEventListener('scroll', function(){ zone = null; }, {passive:true});
+
+  // Doigt
+  ['touchstart','touchmove'].forEach(function(n){
+    document.addEventListener(n, function(e){ doigt = true; suivre(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+  });
+  ['touchend','touchcancel'].forEach(function(n){
+    document.addEventListener(n, function(){ doigt = false; base = null; redresser(); });
+  });
+
+  // Mouvements du telephone
+  function pencher(e){
+    if (doigt || e.gamma === null) return;
+    if (!base) base = {b: e.beta, g: e.gamma};
+    incliner(limiter((e.gamma - base.g) / 35), limiter((e.beta - base.b) / 35));
+  }
+  function activer(){
+    if (ecoute) return;
+    ecoute = true;
+    window.addEventListener('deviceorientation', pencher);
+  }
+  var D = window.DeviceOrientationEvent;
+  if (D && D.requestPermission) {
+    // iPhone : il faut toucher la photo une fois pour autoriser
+    bloc.addEventListener('click', function(){
+      D.requestPermission().then(function(r){ if (r === 'granted') activer(); }).catch(function(){});
+    });
+  } else if (D) activer();
 })();
 </script>
 <style>
@@ -618,7 +644,6 @@
 #menu-flottant a.actif{border-bottom-color:#3b1f2b}
 .menu-cache{visibility:hidden !important}
 </style>
-
 <script>
 (function(){
   var noms = ['accueil','services','photos','vidéos','réserver'];
@@ -663,6 +688,23 @@
   }
   window.addEventListener('scroll', suivre, {passive:true});
   suivre();
+})();
+</script>
+  <style>
+#menu-flottant.menu-fin{opacity:0 !important;visibility:hidden !important;transform:translateY(-24px) !important}
+</style>
+<script>
+(function(){
+  var videos = document.querySelectorAll('#videos video');
+  var derniere = videos[videos.length - 1];
+  if (!derniere) return;
+  function verifier(){
+    var menu = document.getElementById('menu-flottant');
+    if (menu) menu.classList.toggle('menu-fin', derniere.getBoundingClientRect().top < innerHeight * 0.6);
+  }
+  window.addEventListener('scroll', verifier, {passive:true});
+  window.addEventListener('resize', verifier);
+  verifier();
 })();
 </script>
  </body>
