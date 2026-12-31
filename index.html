@@ -571,5 +571,44 @@
   }, true);
 })();
 </script>
+  <script>
+(function(){
+  var actif = null;
+  function trouver(x, y){
+    return Array.prototype.find.call(document.querySelectorAll('img, [style*="photo3."]'), function(el){
+      var src = el.getAttribute('src') || el.getAttribute('style') || '';
+      if (!/photo3\.jpeg/i.test(src)) return false;
+      var r = el.getBoundingClientRect();
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    });
+  }
+  function mettre(el, nom, valeur){ el.style.setProperty(nom, valeur, 'important'); }
+  function redresser(){
+    if (!actif) return;
+    mettre(actif, 'transition', 'transform .6s ease, box-shadow .6s');
+    actif.style.removeProperty('transform');
+    actif.style.removeProperty('box-shadow');
+    actif = null;
+  }
+  function incliner(cx, cy){
+    var el = trouver(cx, cy);
+    if (el !== actif) redresser();
+    if (!el) return;
+    actif = el;
+    var r = el.getBoundingClientRect();
+    var x = Math.max(-0.5, Math.min(0.5, (cx - r.left) / r.width - 0.5));
+    var y = Math.max(-0.5, Math.min(0.5, (cy - r.top) / r.height - 0.5));
+    mettre(el, 'transition', 'transform .15s ease-out, box-shadow .15s');
+    mettre(el, 'transform', 'perspective(700px) rotateX(' + (-y * 24) + 'deg) rotateY(' + (x * 24) + 'deg) scale(1.03)');
+    mettre(el, 'box-shadow', (-x * 30) + 'px ' + (20 - y * 20) + 'px 35px rgba(59,31,43,.25)');
+  }
+  document.addEventListener('mousemove', function(e){ incliner(e.clientX, e.clientY); });
+  ['touchstart','touchmove'].forEach(function(n){
+    document.addEventListener(n, function(e){ incliner(e.touches[0].clientX, e.touches[0].clientY); }, {passive:true});
+  });
+  ['touchend','touchcancel'].forEach(function(n){ document.addEventListener(n, redresser); });
+  document.documentElement.addEventListener('mouseleave', redresser);
+})();
+</script>
  </body>
 </html>
