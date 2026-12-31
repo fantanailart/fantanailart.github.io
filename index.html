@@ -707,5 +707,52 @@
   verifier();
 })();
 </script>
+  <style>
+#menu-flottant{display:none !important}
+header.nav.menu-cache{visibility:visible !important}
+header.nav{background:transparent;border:0;pointer-events:none;--h:calc(8px + env(safe-area-inset-top,0px));--b:max(8px,calc(50% - 320px))}
+header.nav .nav-inner{position:relative;display:block;max-width:none;height:106px;padding:0;transition:opacity .3s,transform .3s,visibility .3s}
+header.nav .nav-inner::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:106px;background:rgba(251,246,238,.97);border:1px solid transparent;border-bottom-color:#eadbd2;border-radius:0;pointer-events:auto}
+header.nav .brand{position:absolute;top:14px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:auto}
+header.nav .brand-name{max-width:220px;overflow:hidden;padding-right:3px}
+header.nav nav{position:absolute;left:0;right:0;top:66px;height:32px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+header.nav .nav-links{margin:0;padding:0;gap:18px;flex-wrap:nowrap;white-space:nowrap}
+header.nav .nav-inner::before,header.nav .brand,header.nav .brand-logo,header.nav .brand-name,header.nav nav,header.nav .nav-links,header.nav .nav-links a{transition:all .5s cubic-bezier(.4,0,.2,1)}
+
+/* la meme barre devient une pilule en verre */
+header.nav.pilule .nav-inner::before{top:var(--h);left:var(--b);right:var(--b);height:48px;border-radius:40px;background:rgba(250,246,240,.6);border-color:rgba(255,255,255,.7);box-shadow:0 8px 24px rgba(59,31,43,.18);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+header.nav.pilule .brand{top:calc(var(--h) + 7px);left:calc(var(--b) + 7px);transform:none;gap:0}
+header.nav.pilule .brand-logo{width:34px;height:34px}
+header.nav.pilule .brand-name{max-width:0;padding:0;opacity:0}
+header.nav.pilule nav{top:var(--h);left:calc(var(--b) + 46px);right:calc(var(--b) + 8px);height:48px}
+header.nav.pilule .nav-links{gap:clamp(7px,2.4vw,26px)}
+header.nav.pilule .nav-links a{font-size:10px;letter-spacing:.02em}
+header.nav.fin .nav-inner{opacity:0;visibility:hidden;transform:translateY(-24px)}
+
+@media (min-width:641px){
+  header.nav .nav-inner,header.nav .nav-inner::before{height:78px}
+  header.nav .brand{top:17px;left:28px;transform:none}
+  header.nav nav{top:0;left:auto;right:28px;height:78px}
+  header.nav.pilule .nav-inner::before{height:48px}
+  header.nav.pilule .brand{left:calc(var(--b) + 7px)}
+  header.nav.pilule nav{left:calc(var(--b) + 46px);right:calc(var(--b) + 8px);height:48px}
+}
+@media (max-width:380px){header.nav .nav-links{gap:12px}header.nav .nav-links a{letter-spacing:.06em}}
+</style>
+<script>
+(function(){
+  var barre = document.querySelector('header.nav');
+  var videos = document.querySelectorAll('#videos video');
+  var derniere = videos[videos.length - 1];
+  if (!barre) return;
+  function suivre(){
+    barre.classList.toggle('pilule', window.scrollY > 40);
+    barre.classList.toggle('fin', !!derniere && derniere.getBoundingClientRect().top < innerHeight * 0.6);
+  }
+  window.addEventListener('scroll', suivre, {passive:true});
+  window.addEventListener('resize', suivre);
+  suivre();
+})();
+</script>
  </body>
 </html>
