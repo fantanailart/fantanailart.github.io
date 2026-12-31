@@ -13,8 +13,8 @@
   <meta name="google-site-verification" content="zuBtiLy8XuGoTv_pWGGDf1YhheBPaWzF7sVZcWJDjZA" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fanta Nail Art · Prothésiste ongulaire à Grand-Bassam</title>
-  <link rel="icon" type="image/png" href="/icon2.png">
-<link rel="apple-touch-icon" href="/icon2.png">
+  <link rel="icon" type="image/jpeg" href="/icon1.jpeg">
+<link rel="apple-touch-icon" href="/icon1.jpeg">
 <script>
 (function(){
   var img=new Image();
@@ -33,7 +33,9 @@
     x.clip();
     var m=Math.min(img.width,img.height);
     x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,t,t);
-    document.querySelector('link[rel="icon"]').href=c.toDataURL('image/png');
+    var lien=document.querySelector('link[rel="icon"]');
+      lien.type='image/png';
+      lien.href=c.toDataURL('image/png');
   };
   img.src='/icon1.jpeg';
 })();
@@ -210,7 +212,7 @@
  <body>
   <header class="nav" role="banner">
    <div class="nav-inner">
-    <a class="brand" href="#accueil" aria-label="Fanta Nail Art, accueil"> <span class="brand-logo"><img src="photo1" alt="Logo Fanta Nail Art"></span> <span class="brand-name">Fanta Nail Art</span> </a>
+    <a class="brand" href="#accueil" aria-label="Fanta Nail Art, accueil"> <span class="brand-logo"><img src="photo1.jpeg" alt="Logo Fanta Nail Art"></span> <span class="brand-name">Fanta Nail Art</span> </a>
     <nav aria-label="Navigation principale">
      <ul class="nav-links">
       <li><a href="#accueil">Accueil</a></li>
