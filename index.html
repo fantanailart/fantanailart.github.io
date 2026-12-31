@@ -818,5 +818,29 @@ header.nav.fin .nav-inner{opacity:0;visibility:hidden;transform:translateY(-24px
   if(document.fonts) document.fonts.ready.then(function(){place(current,false)});
 })();
 </script>
+  <!-- Apparition au défilement -->
+<style>.ap-cache{opacity:0;translate:0 60px}</style>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window) || !document.body.animate) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var liste=[];
+  document.querySelectorAll('h1,h2,h3,p,blockquote,img,video,iframe').forEach(function(el){
+    if(el.closest('header,nav') || liste.some(function(x){return x.contains(el)})) return;
+    liste.push(el); el.classList.add('ap-cache');
+  });
+  var obs=new IntersectionObserver(function(entrees){
+    var n=0;
+    entrees.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target; obs.unobserve(el);
+      el.animate([{opacity:0,translate:'0 60px'}],
+        {duration:800,delay:Math.min(n++,5)*120,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+      el.classList.remove('ap-cache');
+    });
+  });
+  liste.forEach(function(el){obs.observe(el)});
+})();
+</script>
  </body>
 </html>
