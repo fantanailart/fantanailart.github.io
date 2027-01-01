@@ -377,13 +377,16 @@
    <div class="bandeau-inner">
     <h2 class="bandeau-title" id="titre-reserver">Votre moment vous attend</h2>
     <div class="bandeau-info">
-    <style>
-  .bandeau-inner .bandeau-info { flex: 1 1 360px; gap: 0; }
-  .bandeau-info .fna-adresse { margin: 0 0 12px; pointer-events: none; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-  .bandeau-info .fna-boutons { display: flex; gap: 10px; width: 100%; margin: 0; }
+   <style>
+  .bandeau-inner { display: grid; grid-template-columns: minmax(0, 360px); justify-content: center; align-items: center; gap: 18px; }
+  .bandeau-inner .bandeau-title { justify-self: center; text-align: center; white-space: nowrap; font-size: clamp(22px, 7.4vw, 30px); }
+  .bandeau-inner .bandeau-info { gap: 0; }
+  .bandeau-info .fna-adresse { margin: 0 0 12px; text-align: center; pointer-events: none; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .bandeau-info .fna-boutons { display: flex; gap: 10px; width: 100%; max-width: 100%; margin: 0 auto; }
   .bandeau-info .fna-btn { position: relative; overflow: hidden; flex: 1 1 0; width: auto; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 1px solid transparent; border-radius: 14px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform .2s; -webkit-tap-highlight-color: transparent; }
   .bandeau-info .fna-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .bandeau-info .fna-maps { border: 3px solid transparent; background: linear-gradient(#fff, #fff) padding-box, conic-gradient(#4285f4 0 25%, #34a853 0 55%, #fbbc04 0 75%, #ea4335 0) border-box; color: #202124; } .bandeau-info .fna-maps svg { stroke: #1a73e8; }
+  .bandeau-info .fna-maps { border: 3px solid transparent; background: linear-gradient(#fff, #fff) padding-box, conic-gradient(#4285f4 0 25%, #34a853 0 55%, #fbbc04 0 75%, #ea4335 0) border-box; color: #202124; }
+  .bandeau-info .fna-maps svg { stroke: #1a73e8; }
   .bandeau-info .fna-yango { background: #e8321f; color: #ffffff; }
   .fna-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: currentColor; opacity: 0; pointer-events: none; }
   .fna-btn.anime { transform: scale(.94); }
@@ -394,13 +397,18 @@
   @keyframes fna-saut { 40% { transform: translateY(-9px); } 70% { transform: translateY(2px); } }
   @keyframes fna-route { 45% { transform: translateX(22px); opacity: 0; } 46% { transform: translateX(-22px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .fna-btn, .fna-btn svg, .fna-btn::after { animation: none !important; transition: none; } }
-       .bandeau-inner .bandeau-cta { align-items: stretch; width: min(100%, 360px); gap: 12px; }
+  .bandeau-inner .bandeau-cta { align-items: stretch; justify-self: center; width: 100%; max-width: 100%; gap: 12px; }
   .bandeau-inner .bandeau-cta a {
     display: flex !important; align-items: center !important; justify-content: center !important;
     box-sizing: border-box !important; width: 100% !important; height: 52px !important;
     margin: 0 !important; padding: 0 20px !important; border-radius: 999px !important;
     font-family: inherit !important; font-size: 14px !important; font-weight: 600 !important;
     letter-spacing: .08em !important;
+  }
+  @media (min-width: 900px) {
+    .bandeau-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: 48px; row-gap: 12px; }
+    .bandeau-inner .bandeau-title { grid-column: 1; grid-row: 1 / span 2; justify-self: start; text-align: left; font-size: 52px; white-space: normal; }
+    .bandeau-inner .bandeau-info, .bandeau-inner .bandeau-cta { grid-column: 2; }
   }
 </style>
 <p class="fna-adresse"><span>Quartier Baobab, non loin de l'Hôpital Général de Bassam, Grand-Bassam</span></p>
@@ -427,7 +435,10 @@
   function cadrer() {
     var w = 0;
     Array.prototype.forEach.call(t.getClientRects(), function (r) { w = Math.max(w, r.width); });
-    if (w) z.style.width = w + 'px';
+    if (!w) return;
+    z.style.width = w + 'px';
+    var c = document.querySelector('.bandeau-cta');
+    if (c) c.style.width = w + 'px';
   }
   cadrer();
   window.addEventListener('resize', cadrer);
