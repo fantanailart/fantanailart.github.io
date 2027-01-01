@@ -469,7 +469,7 @@
 </script>
     </div>
     <div class="bandeau-cta">
-     <a class="btn-ivoire" href="https://wa.me/+2250704244838" target="_blank" rel="noopener">Écrire sur WhatsApp</a> <a href="tel:+2250704244838" style="display:block;box-sizing:border-box;width:100%;margin-top:20px;padding:18px 20px;border-radius:999px;background:#F7F4ED;color:#3B1F2B;text-align:center;text-decoration:none;font-family:'Avenir-Roman','Avenir Next','Nunito Sans',sans-serif;font-weight:600;letter-spacing:1px">+225 07 04 24 48 38</a>
+     <a class="btn-ivoire" href="https://wa.me/2250704244838" target="_blank" rel="noopener">Écrire sur WhatsApp</a> <a href="tel:+2250704244838" style="display:block;box-sizing:border-box;width:100%;margin-top:20px;padding:18px 20px;border-radius:999px;background:#F7F4ED;color:#3B1F2B;text-align:center;text-decoration:none;font-family:'Avenir-Roman','Avenir Next','Nunito Sans',sans-serif;font-weight:600;letter-spacing:1px">+225 07 04 24 48 38</a>
     </div>
    </div>
   </section>
@@ -972,6 +972,38 @@ header.nav.fin .nav-inner{opacity:0;visibility:hidden;transform:translateY(-24px
   ['touchend','touchcancel'].forEach(function(n){addEventListener(n,lacher,{passive:true})});
   addEventListener('scroll',function(){if(cx||cy)lacher()},{passive:true});
 })();
+</script>
+  <!-- Animation des boutons WhatsApp et téléphone -->
+<style>
+  .bandeau-inner .bandeau-cta a { position: relative; overflow: hidden; transition: transform .2s; -webkit-tap-highlight-color: transparent; }
+  .bandeau-cta a::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; border-radius: 50%; background: currentColor; opacity: 0; pointer-events: none; }
+  .bandeau-cta a span { display: inline-block; }
+  .bandeau-cta a.anime::after { animation: cta-onde .6s ease-out; }
+  .bandeau-cta a.btn-ivoire.anime { transform: scale(.95); background: #25d366 !important; color: #fff !important; }
+  .bandeau-cta a.btn-ivoire.anime span { animation: cta-saut .6s ease; }
+  .bandeau-cta a[href^="tel:"].anime span { animation: cta-vibre .6s ease; }
+  @keyframes cta-onde { from { opacity: .25; transform: translate(-50%,-50%) scale(0); } to { opacity: 0; transform: translate(-50%,-50%) scale(20); } }
+  @keyframes cta-saut { 40% { transform: translateY(-7px); } 70% { transform: translateY(2px); } }
+  @keyframes cta-vibre { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  @media (prefers-reduced-motion: reduce) { .bandeau-cta a, .bandeau-cta a span, .bandeau-cta a::after { animation: none !important; transition: none; } }
+</style>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('.bandeau-cta a');
+  if (!a) return;
+  e.preventDefault();
+  if (a.classList.contains('anime')) return;
+  if (!a.querySelector('span')) a.innerHTML = '<span>' + a.innerHTML + '</span>';
+  a.classList.add('anime');
+  setTimeout(function () {
+    a.classList.remove('anime');
+    if (a.target === '_blank') {
+      var w = window.open(a.href, '_blank');
+      if (w) { w.opener = null; return; }
+    }
+    location.href = a.href;
+  }, 600);
+});
 </script>
  </body>
 </html>
