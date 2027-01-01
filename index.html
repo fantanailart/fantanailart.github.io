@@ -394,6 +394,14 @@
   @keyframes fna-saut { 40% { transform: translateY(-9px); } 70% { transform: translateY(2px); } }
   @keyframes fna-route { 45% { transform: translateX(22px); opacity: 0; } 46% { transform: translateX(-22px); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .fna-btn, .fna-btn svg, .fna-btn::after { animation: none !important; transition: none; } }
+       .bandeau-inner .bandeau-cta { align-items: stretch; width: min(100%, 360px); gap: 12px; }
+  .bandeau-inner .bandeau-cta a {
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    box-sizing: border-box !important; width: 100% !important; height: 52px !important;
+    margin: 0 !important; padding: 0 20px !important; border-radius: 999px !important;
+    font-family: inherit !important; font-size: 14px !important; font-weight: 600 !important;
+    letter-spacing: .08em !important;
+  }
 </style>
 <p class="fna-adresse"><span>Quartier Baobab, non loin de l'Hôpital Général de Bassam, Grand-Bassam</span></p>
 <div class="fna-boutons">
